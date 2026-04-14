@@ -1,0 +1,31 @@
+<div class="m-4">
+  <p class="text-lg font-semibold text-black">Super simple tasker</p>
+  @if (this.tasks()) {
+    @for (task of this.tasks(); track $index) {
+      <div class="flex max-w-svh gap-x-4 border-black border-2">
+        @if (task.completed) {
+          <p class="line-through">{{ task.name }}</p>
+        } @else {
+          <p>{{ task.name }}</p>
+        }
+        <input
+          type="checkbox"
+          name="Done"
+          (click)="completeTask($event)"
+          [checked]="task.completed"
+          [id]="task.id"
+        />
+        <button type="button">delete</button>
+      </div>
+    }
+  } @else {
+    <p>No tasks</p>
+  }
+  <button
+    class="bg-blue-800 font-bold text-white py-2 px-4 rounded"
+    type="button"
+    (click)="newTask()"
+  >
+    +
+  </button>
+</div>
