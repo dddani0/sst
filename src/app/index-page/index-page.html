@@ -1,28 +1,84 @@
 <div class="m-4">
-  <p class="text-lg font-semibold text-black">Super simple tasker</p>
-  @if (this.tasks()) {
+  <p class="text-lg font-semibold text-black pb-4">Super simple tasker</p>
+  <div>
+    <input (click)="checkFilter($event)" type="checkbox" name="filter" id="" />
+    <label for="filter">Filter finished tasks</label>
+  </div>
+  @if (this.tasks().length > 0) {
     @for (task of this.tasks(); track $index) {
-      <div class="flex max-w-svh gap-x-4 border-black border-2">
-        @if (task.completed) {
-          <p class="line-through">{{ task.name }}</p>
-        } @else {
-          <p>{{ task.name }}</p>
+      @if (this.filterCompletedTasks()) {
+        @if (!task.completed) {
+          <div class="flex flex-row">
+            <input
+              type="checkbox"
+              name="Done"
+              (click)="completeTask($event)"
+              [checked]="task.completed"
+              [id]="task.id"
+            />
+            @if (task.completed) {
+              <p class="italic">
+                <input
+                  class="bg-amber-600"
+                  type="text"
+                  disabled
+                  [value]="task.name"
+                  (input)="updateTaskName(task, $event)"
+                />
+              </p>
+            } @else {
+              <p class="font-bold">
+                <input type="text" [value]="task.name" (input)="updateTaskName(task, $event)" />
+              </p>
+            }
+            <button
+              class="bg-red-600 font-bold text-white py-2 px-4 rounded"
+              type="button"
+              (click)="deleteTask(task.id)"
+            >
+              D
+            </button>
+          </div>
         }
-        <input
-          type="checkbox"
-          name="Done"
-          (click)="completeTask($event)"
-          [checked]="task.completed"
-          [id]="task.id"
-        />
-        <button type="button">delete</button>
-      </div>
+      } @else {
+        <div class="flex flex-row">
+          <input
+            type="checkbox"
+            name="Done"
+            (click)="completeTask($event)"
+            [checked]="task.completed"
+            [id]="task.id"
+          />
+          <button
+            class="bg-red-600 font-bold text-white py-2 px-4 rounded"
+            type="button"
+            (click)="deleteTask(task.id)"
+          >
+            D
+          </button>
+          @if (task.completed) {
+            <p class="italic">
+              <input
+                class="bg-amber-600"
+                type="text"
+                disabled
+                [value]="task.name"
+                (input)="updateTaskName(task, $event)"
+              />
+            </p>
+          } @else {
+            <p class="font-bold">
+              <input type="text" [value]="task.name" (input)="updateTaskName(task, $event)" />
+            </p>
+          }
+        </div>
+      }
     }
   } @else {
     <p>No tasks</p>
   }
   <button
-    class="bg-blue-800 font-bold text-white py-2 px-4 rounded"
+    class="bg-blue-800 font-bold text-white py-2 px-4 rounded mt-5"
     type="button"
     (click)="newTask()"
   >
